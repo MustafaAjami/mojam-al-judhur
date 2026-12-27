@@ -21,3 +21,8 @@ Thumbs.db
 *.apk
 *.aab
 !releases/*.apk
+
+# Desktop Compose build artifacts
+desktop/.gradle/
+desktop/build/
+desktop/release/
