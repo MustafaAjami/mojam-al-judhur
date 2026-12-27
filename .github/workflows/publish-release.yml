@@ -1,0 +1,40 @@
+name: Publish Mojam Al-Judhur APK Release
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "releases/*.apk"
+      - ".github/workflows/publish-release.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  publish-release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Publish APK to GitHub Releases
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          APK_FILE=$(ls -t releases/*.apk | head -n 1)
+          if [ -z "$APK_FILE" ]; then
+            echo "No APK found in releases/"
+            exit 1
+          fi
+          cp "$APK_FILE" mojam-al-judhur.apk
+          TAG="v1.0.0"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" mojam-al-judhur.apk --clobber
+          else
+            gh release create "$TAG" mojam-al-judhur.apk \
+              --title "معجم الجذور العربية (Mojam Al-Judhur) v1.0.0" \
+              --notes "تطبيق معجم الجذور العربية — التحليل الصرفي واستخراج الجذور والبحث في 2,117 جذراً مؤصلاً بلا إنترنت. اضغط على ملف mojam-al-judhur.apk للتحميل المباشر ثم التثبيت." \
+              --latest
+          fi

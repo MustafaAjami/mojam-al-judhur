@@ -12,7 +12,7 @@ import java.net.URLEncoder
 import java.util.concurrent.ConcurrentHashMap
 
 /**
- * Direct Android HTTPS client for Arabic & English Wiktionary (NO Perchance proxy required).
+ * Direct Android HTTPS client for Arabic & English Wiktionary.
  * Gracefully handles offline mode without crashing.
  */
 class OnlineDictionaryClient {

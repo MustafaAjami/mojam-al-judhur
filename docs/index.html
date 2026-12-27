@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>تحميل تطبيق معجم الجذور العربية — التحليل الصرفي والمعاجم بلا إنترنت</title>
+  <meta name="description" content="تطبيق معجم الجذور العربية للتحليل الصرفي واستخراج الجذور والبحث في 2,117 جذراً مؤصلاً ومعانيها المحورية والشواهد القرآنية بالكامل دون إنترنت.">
+  <meta name="theme-color" content="#0d3b2e">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="تحميل تطبيق معجم الجذور العربية">
+  <meta property="og:description" content="تطبيق أندرويد للتحليل الصرفي واستخراج جذور الكلمات العربية والبحث في المعاجم محلياً بالكامل بلا إنترنت.">
+  <meta property="og:image" content="https://mustafaajami.github.io/mojam-al-judhur/icon.png">
+  <meta property="og:url" content="https://mustafaajami.github.io/mojam-al-judhur/">
+  <link rel="icon" type="image/png" href="icon.png">
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; color: #f4f1e6;
+      font-family: "Tajawal", "Segoe UI", Tahoma, sans-serif;
+      background:
+        radial-gradient(650px 380px at 85% -10%, rgba(27, 107, 74, .55), transparent 62%),
+        radial-gradient(460px 320px at 10% 0%, rgba(212, 175, 55, .18), transparent 55%),
+        linear-gradient(180deg, #0d3b2e 0%, #071e18 100%);
+      display: flex; align-items: center; justify-content: center; padding: 20px 14px;
+    }
+    .card {
+      width: 100%; max-width: 460px;
+      background: rgba(255, 255, 255, .048);
+      border: 1px solid rgba(212, 175, 55, .36);
+      border-radius: 24px; padding: 26px 20px; text-align: center;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, .55);
+    }
+    .icon {
+      width: 104px; height: 104px; border-radius: 50%; object-fit: cover;
+      border: 2px solid rgba(212, 175, 55, .78); box-shadow: 0 10px 28px rgba(0, 0, 0, .55);
+    }
+    h1 { margin: 14px 0 4px; font-size: 28px; font-weight: 900; color: #f3d27a; }
+    .sub { margin: 0; color: #d3ece0; font-size: 14.5px; line-height: 1.7; }
+    .badge {
+      display: inline-block; margin-top: 12px; padding: 5px 12px; border-radius: 999px;
+      background: rgba(212, 175, 55, .14); color: #f3d27a;
+      border: 1px solid rgba(212, 175, 55, .36); font-size: 12.5px; font-weight: 700;
+    }
+    .status {
+      margin: 16px 0 14px; padding: 11px 14px; border-radius: 14px;
+      background: rgba(212, 175, 55, .11); border: 1px solid rgba(212, 175, 55, .32);
+      color: #f3d27a; font-size: 13.5px; line-height: 1.7;
+    }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      width: 100%; min-height: 54px; border-radius: 999px; border: 0;
+      text-decoration: none; font-family: inherit; font-size: 16px; font-weight: 900;
+      cursor: pointer; transition: transform .12s;
+    }
+    .btn:active { transform: scale(.98); }
+    .btn-primary {
+      background: #d4af37; color: #0b241c;
+      box-shadow: 0 6px 20px rgba(212, 175, 55, .32);
+    }
+    .btn-secondary {
+      margin-top: 10px; background: transparent; color: #e4f2eb;
+      border: 1px solid rgba(255, 255, 255, .22); font-size: 14.5px; font-weight: 700;
+    }
+    .steps {
+      margin-top: 20px; text-align: right;
+      background: rgba(0, 0, 0, .26); border: 1px solid rgba(255, 255, 255, .09);
+      border-radius: 16px; padding: 14px 16px;
+    }
+    .steps h2 { margin: 0 0 10px; font-size: 15px; color: #d4af37; }
+    .steps ol { margin: 0; padding: 0 18px 0 0; color: #d5e6dd; font-size: 13.5px; line-height: 1.9; }
+    .steps li { margin-bottom: 4px; }
+    .steps strong { color: #fff; }
+    .foot { margin-top: 16px; font-size: 12px; color: #96b8a8; }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <img class="icon" src="icon.png" alt="أيقونة تطبيق معجم الجذور العربية">
+    <h1>معجم الجذور العربية</h1>
+    <p class="sub">التحليل الصرفي واستخراج جذور الكلمات العربية مع 2,117 جذراً مؤصلاً ومعانيها المحورية والشواهد القرآنية بالكامل على جهازك</p>
+    <span class="badge">تطبيق أندرويد (APK) • يعمل 100% دون إنترنت</span>
+
+    <div id="dlStatus" class="status">اضغط الزر بالأسفل لتحميل التطبيق وتثبيته على هاتفك الأندرويد.</div>
+
+    <a id="dlBtn" class="btn btn-primary" href="https://github.com/MustafaAjami/mojam-al-judhur/releases/latest/download/mojam-al-judhur.apk">
+      ⬇ تحميل وتثبيت التطبيق الآن
+    </a>
+    <button id="shareBtn" type="button" class="btn btn-secondary">مشاركة رابط التطبيق ↗</button>
+
+    <section class="steps">
+      <h2>خطوات التثبيت السريعة على أندرويد:</h2>
+      <ol>
+        <li>سيبدأ تنزيل ملف <strong>mojam-al-judhur.apk</strong> تلقائيًا (إذا ظهر تنبيه المتصفح اضغط <strong>تنزيل على أي حال</strong>).</li>
+        <li>بعد اكتمال التنزيل، اضغط <strong>فتح</strong> من الشريط أسفل الشاشة أو من الإشعارات.</li>
+        <li>اضغط <strong>تثبيت</strong> (وعند أول مرة فقط فعّل <strong>السماح بالتثبيت من هذا المصدر</strong>).</li>
+      </ol>
+    </section>
+
+    <p class="foot">يتطلب نظام Android 6.0 فأحدث</p>
+  </main>
+
+  <script>
+    (function () {
+      var APK_URL = "https://github.com/MustafaAjami/mojam-al-judhur/releases/latest/download/mojam-al-judhur.apk";
+      var SHARE_URL = "https://mustafaajami.github.io/mojam-al-judhur/";
+      var SHARE_TEXT = "تطبيق معجم الجذور العربية — التحليل الصرفي واستخراج جذور الكلمات بلا إنترنت\nتحميل وتثبيت التطبيق:";
+      var statusEl = document.getElementById("dlStatus");
+      var dlBtn = document.getElementById("dlBtn");
+      var shareBtn = document.getElementById("shareBtn");
+      var triggered = false;
+
+      function startDownload() {
+        triggered = true;
+        statusEl.textContent = "جارٍ تنزيل ملف التطبيق… بعد انتهاء التنزيل اضغط «فتح» ثم «تثبيت».";
+        var a = document.createElement("a");
+        a.href = APK_URL;
+        a.rel = "noopener";
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+      }
+
+      dlBtn.addEventListener("click", function () {
+        triggered = true;
+        statusEl.textContent = "بدأ التنزيل! بعد اكتمال الملف اضغط «فتح» ثم «تثبيت».";
+      });
+
+      if (/Android/i.test(navigator.userAgent)) {
+        statusEl.textContent = "جارٍ تجهيز التنزيل التلقائي لتطبيق معجم الجذور العربية…";
+        setTimeout(function () { if (!triggered) startDownload(); }, 900);
+      } else {
+        statusEl.textContent = "هذا الملف مخصّص لهواتف أندرويد (APK) — يمكنك تحميله أو مشاركة الرابط لهاتفك.";
+      }
+
+      shareBtn.addEventListener("click", function () {
+        if (navigator.share) {
+          navigator.share({ title: "تطبيق معجم الجذور العربية", text: SHARE_TEXT, url: SHARE_URL }).catch(function () {});
+        } else if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(SHARE_TEXT + "\n" + SHARE_URL).then(function () {
+            shareBtn.textContent = "✓ تم نسخ رابط التطبيق";
+            setTimeout(function () { shareBtn.textContent = "مشاركة رابط التطبيق ↗"; }, 2500);
+          });
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
