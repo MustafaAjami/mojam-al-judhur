@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>معجم الجذور العربية</title>
+  <meta name="theme-color" content="#0d3b2e">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="معجم الجذور">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icon.png">
+  <link rel="icon" type="image/png" href="icon.png">
+  <style>
+    * { box-sizing: border-box; }
+    :root {
+      --bg: #f6f1e5; --card: #fffdf8; --emerald: #0d3b2e; --emerald2: #175945;
+      --gold: #c99a2e; --gold-soft: #f5e2a8; --ink: #1a2420; --muted: #5b6d66; --border: #e3dac7;
+    }
+    body { margin: 0; background: var(--bg); color: var(--ink); font-family: "Tajawal",-apple-system,"Segoe UI",Tahoma,sans-serif; padding-bottom: 76px; }
+    header { background: linear-gradient(135deg, var(--emerald), var(--emerald2)); color: #fff; padding: calc(14px + env(safe-area-inset-top)) 16px 16px; border-bottom: 2px solid var(--gold); }
+    .head-row { max-width: 720px; margin: 0 auto; display: flex; align-items: center; gap: 12px; }
+    .head-row img { width: 44px; height: 44px; border-radius: 50%; border: 2px solid var(--gold); }
+    .head-row h1 { margin: 0; font-size: 20px; color: var(--gold-soft); }
+    .head-row p { margin: 2px 0 0; font-size: 12.5px; color: #cde2d8; }
+    main { max-width: 720px; margin: 0 auto; padding: 14px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 14px; margin-bottom: 12px; box-shadow: 0 4px 14px rgba(13,59,46,.06); }
+    .search-row { display: flex; gap: 8px; }
+    input[type="text"], input[type="search"] { flex: 1; padding: 12px 14px; border-radius: 14px; border: 1.5px solid #d5cab3; font-family: inherit; font-size: 16px; background: #fff; color: var(--ink); }
+    input:focus { outline: none; border-color: var(--emerald); }
+    .btn { border: 0; border-radius: 14px; padding: 10px 16px; font-family: inherit; font-size: 14.5px; font-weight: 800; cursor: pointer; }
+    .btn-primary { background: var(--emerald); color: var(--gold-soft); }
+    .btn-gold { background: var(--gold); color: #161408; }
+    .btn-ghost { background: #efe8d8; color: var(--emerald); }
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+    .chip { background: #eef4f0; color: var(--emerald); border: 1px solid #cfe0d6; border-radius: 999px; padding: 5px 11px; font-size: 13px; cursor: pointer; font-weight: 700; }
+    .chip.active { background: var(--emerald); color: var(--gold-soft); border-color: var(--emerald); }
+    .root-hero { background: linear-gradient(135deg, var(--emerald), #154e3d); color: #fff; border-radius: 18px; padding: 18px; text-align: center; border: 1.5px solid var(--gold); margin-bottom: 12px; }
+    .root-big { font-size: 36px; font-weight: 900; color: var(--gold-soft); letter-spacing: 3px; }
+    .meta-tags { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-top: 8px; }
+    .meta-tag { background: rgba(255,255,255,.12); color: #e2f1ea; padding: 3px 10px; border-radius: 999px; font-size: 12px; }
+    .actions { display: flex; gap: 8px; justify-content: center; margin-top: 12px; flex-wrap: wrap; }
+    h3 { margin: 0 0 8px; font-size: 15.5px; color: var(--emerald); }
+    .quote { background: #faf5e7; border-right: 3px solid var(--gold); padding: 8px 12px; border-radius: 8px; margin: 6px 0; font-size: 14px; line-height: 1.8; }
+    .list-item { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 11px 12px; border-bottom: 1px solid #eee5d3; cursor: pointer; }
+    .list-item:last-child { border-bottom: 0; }
+    .muted { color: var(--muted); font-size: 13px; line-height: 1.65; }
+    nav.tabs { position: fixed; left: 0; right: 0; bottom: 0; background: var(--card); border-top: 1px solid var(--border); display: flex; padding-bottom: env(safe-area-inset-bottom); z-index: 100; }
+    nav.tabs button { flex: 1; border: 0; background: transparent; padding: 10px 4px; font-family: inherit; font-size: 12.5px; font-weight: 700; color: var(--muted); cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 3px; }
+    nav.tabs button.active { color: var(--emerald); background: #eff6f2; border-top: 2.5px solid var(--emerald); }
+    .toast { position: fixed; top: 16px; left: 50%; transform: translateX(-50%); background: var(--emerald); color: var(--gold-soft); padding: 10px 18px; border-radius: 999px; font-size: 13.5px; font-weight: 700; z-index: 9999; box-shadow: 0 8px 24px rgba(0,0,0,.3); display: none; }
+    .ios-bar { position: fixed; left: 12px; right: 12px; bottom: 72px; z-index: 999; background: rgba(13,59,46,.97); color: #f5e2a8; border: 1px solid var(--gold); border-radius: 14px; padding: 10px 12px; font-size: 12.5px; line-height: 1.6; display: none; align-items: center; gap: 8px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="head-row">
+      <img src="icon.png" alt="معجم الجذور">
+      <div>
+        <h1>معجم الجذور العربية</h1>
+        <p id="dbStatus">جارٍ تحميل قاعدة الجذور…</p>
+      </div>
+    </div>
+  </header>
+  <main id="content"></main>
+  <div id="toast" class="toast"></div>
+  <div id="iosBar" class="ios-bar">
+    <div style="flex:1"><strong style="color:#e8c15a">لتثبيت المعجم على شاشة الآيفون:</strong> اضغط <b>مشاركة ⬆</b> في Safari ثم <b>«إضافة إلى الشاشة الرئيسية»</b>.</div>
+    <button id="closeIosBar" class="btn btn-gold" style="padding:4px 10px">✕</button>
+  </div>
+  <nav class="tabs">
+    <button data-tab="search" class="active"><span>🔍</span>البحث</button>
+    <button data-tab="explorer"><span>📖</span>الجذور</button>
+    <button data-tab="saved"><span>🔖</span>المحفوظات</button>
+    <button data-tab="patterns"><span>🎓</span>الأوزان</button>
+  </nav>
+  <script src="morpho.js"></script>
+  <script>
+  (async function () {
+    if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(() => {});
+    const isIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent || '') || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    const standalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+    if (isIOS && !standalone) {
+      const b = document.getElementById('iosBar'); b.style.display = 'flex';
+      document.getElementById('closeIosBar').onclick = () => b.style.display = 'none';
+    }
+
+    const state = {
+      tab: 'search', engine: null, query: '', words: [], activeWord: '', analysis: null, candIdx: 0,
+      expQuery: '', expLetter: null,
+      history: JSON.parse(localStorage.getItem('mojam_hist') || '[]'),
+      bookmarks: JSON.parse(localStorage.getItem('mojam_bm') || '[]')
+    };
+    const esc = (s) => String(s || '').replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    function toast(msg) {
+      const t = document.getElementById('toast'); t.textContent = msg; t.style.display = 'block';
+      clearTimeout(t._tm); t._tm = setTimeout(() => t.style.display = 'none', 2600);
+    }
+    const saveHist = () => localStorage.setItem('mojam_hist', JSON.stringify(state.history));
+    const saveBm = () => localStorage.setItem('mojam_bm', JSON.stringify(state.bookmarks));
+
+    function doSearch(q) {
+      if (!state.engine) return;
+      const raw = (q !== undefined ? q : state.query).trim();
+      if (!raw) { toast('اكتب كلمةً عربيةً أولاً'); return; }
+      const words = raw.split(/\s+/).filter((w) => /[\u0621-\u064A]/.test(w));
+      if (!words.length) { toast('أدخل كلمة عربية تحتوي على حروف عربية'); return; }
+      state.tab = 'search'; state.query = raw; state.words = words; state.activeWord = words[0];
+      state.analysis = state.engine.analyze(words[0]); state.candIdx = 0;
+      const hKey = raw.length <= 40 ? raw : words[0];
+      state.history = [hKey, ...state.history.filter((x) => x !== hKey)].slice(0, 15);
+      saveHist(); updateTabs(); render();
+    }
+
+    function updateTabs() {
+      document.querySelectorAll('nav.tabs button').forEach((b) => b.classList.toggle('active', b.dataset.tab === state.tab));
+    }
+
+    function render() {
+      const el = document.getElementById('content');
+      if (!state.engine) { el.innerHTML = '<div class="card">جارٍ تحميل المعاجم المحلية…</div>'; return; }
+
+      if (state.tab === 'search') {
+        const cand = state.analysis && state.analysis.candidates[state.candIdx];
+        const isBm = cand && state.bookmarks.some((b) => b.rootNorm === cand.rootNorm);
+        let html = `
+          <div class="card">
+            <div class="search-row">
+              <input id="qInput" type="search" placeholder="اكتب كلمة عربية (مثل: استغفار، المكتبات، اتّصل)…" value="${esc(state.query)}">
+              <button id="qBtn" class="btn btn-primary">تحليل</button>
+            </div>
+            <div class="chips">${state.engine.EXAMPLES.map((ex) => `<span class="chip" data-ex="${esc(ex)}">${esc(ex)}</span>`).join('')}</div>
+          </div>`;
+
+        if (state.words.length > 1) {
+          html += `<div class="card"><div class="chips">${state.words.map((w) => `<span class="chip ${w === state.activeWord ? 'active' : ''}" data-word="${esc(w)}">${esc(w)}</span>`).join('')}</div></div>`;
+        }
+        if (cand) {
+          html += `
+            <div class="root-hero">
+              <div style="font-size:12.5px;color:#cde2d8">الجذر المستخرج للكلمة «${esc(state.activeWord)}»</div>
+              <div class="root-big">${esc(cand.spacedRoot)}</div>
+              <div class="meta-tags">
+                <span class="meta-tag">الوزن: ${esc(cand.template)}</span>
+                <span class="meta-tag">الثقة: ${cand.confidence}%</span>
+                ${cand.tags.map((t) => `<span class="meta-tag">${esc(t)}</span>`).join('')}
+              </div>
+              <div class="actions">
+                <button id="bmBtn" class="btn btn-gold">${isBm ? '★ محفوظ في المفضلة' : '☆ حفظ الجذر'}</button>
+                <button id="cpBtn" class="btn btn-ghost">نسخ التحليل</button>
+              </div>
+            </div>`;
+          if (state.analysis.candidates.length > 1) {
+            html += `<div class="card"><h3>جذور محتملة أخرى</h3><div class="chips">${state.analysis.candidates.map((c, i) => `<span class="chip ${i === state.candIdx ? 'active' : ''}" data-cidx="${i}">${esc(c.spacedRoot)} (${c.confidence}%)</span>`).join('')}</div></div>`;
+          }
+          if (cand.muassalEntry) {
+            html += `<div class="card"><h3>المعنى المحوري المؤصّل</h3><p style="margin:0;line-height:1.85">${esc(cand.muassalEntry.coreMeaning)}</p>
+              ${cand.muassalEntry.quranicQuotes.length ? `<h3 style="margin-top:12px">الشواهد القرآنية</h3>${cand.muassalEntry.quranicQuotes.slice(0, 6).map((q) => `<div class="quote">${esc(q)}</div>`).join('')}` : ''}
+            </div>`;
+          }
+          if (cand.localDetail) {
+            html += `<div class="card"><h3>المعجم الوسيط / لسان العرب</h3>
+              ${cand.localDetail.generalMeaning ? `<p style="margin:0 0 8px;font-weight:700">${esc(cand.localDetail.generalMeaning)}</p>` : ''}
+              ${cand.localDetail.meanings.map((m) => `<p class="muted" style="margin:4px 0">• ${esc(m)}</p>`).join('')}
+            </div>`;
+          }
+          html += `<div class="card"><h3>مشتقات قياسية</h3><div class="chips">${cand.derivatives.slice(0, 14).map((d) => `<span class="chip" data-ex="${esc(d)}">${esc(d)}</span>`).join('')}</div></div>`;
+        }
+        el.innerHTML = html;
+        const inp = document.getElementById('qInput');
+        document.getElementById('qBtn').onclick = () => doSearch(inp.value);
+        inp.onkeydown = (e) => { if (e.key === 'Enter') doSearch(inp.value); };
+        el.querySelectorAll('[data-ex]').forEach((c) => c.onclick = () => doSearch(c.dataset.ex));
+        el.querySelectorAll('[data-word]').forEach((c) => c.onclick = () => { state.activeWord = c.dataset.word; state.analysis = state.engine.analyze(state.activeWord); state.candIdx = 0; render(); });
+        el.querySelectorAll('[data-cidx]').forEach((c) => c.onclick = () => { state.candIdx = +c.dataset.cidx; render(); });
+        const bmBtn = document.getElementById('bmBtn');
+        if (bmBtn) bmBtn.onclick = () => {
+          if (isBm) { state.bookmarks = state.bookmarks.filter((b) => b.rootNorm !== cand.rootNorm); toast('أُزيل الجذر من المحفوظات'); }
+          else {
+            const sum = (cand.localDetail && cand.localDetail.generalMeaning) || (cand.muassalEntry && cand.muassalEntry.coreMeaning.slice(0, 130)) || cand.tags.join('، ');
+            state.bookmarks.unshift({ rootNorm: cand.rootNorm, rootProper: cand.rootProper, spacedRoot: cand.spacedRoot, sampleWord: state.activeWord, summary: sum });
+            toast('حُفظ الجذر في المحفوظات');
+          }
+          saveBm(); render();
+        };
+        const cpBtn = document.getElementById('cpBtn');
+        if (cpBtn) cpBtn.onclick = () => {
+          const txt = `الكلمة: ${state.activeWord}\nالجذر: ${cand.spacedRoot}\nالوزن: ${cand.template}\n${cand.muassalEntry ? cand.muassalEntry.coreMeaning : ''}`;
+          navigator.clipboard && navigator.clipboard.writeText(txt).then(() => toast('تم نسخ التحليل والمعنى')).catch(() => {});
+        };
+      } else if (state.tab === 'explorer') {
+        const letters = 'أبتثجحخدذرزسشصضطظعغفقكلمنهوي'.split('');
+        const qn = window.MojamEngine.normalize(state.expQuery);
+        const filtered = state.engine.sortedMuassal.filter((e) => {
+          if (state.expLetter && !e.normKey.startsWith(window.MojamEngine.normalize(state.expLetter))) return false;
+          if (qn && !e.normKey.includes(qn) && !e.coreMeaning.includes(state.expQuery.trim())) return false;
+          return true;
+        });
+        el.innerHTML = `
+          <div class="card">
+            <input id="expInp" type="search" placeholder="ابحث في 2,117 جذراً مؤصلاً…" value="${esc(state.expQuery)}" style="width:100%">
+            <div class="chips">${letters.map((l) => `<span class="chip ${state.expLetter === l ? 'active' : ''}" data-let="${l}">${l}</span>`).join('')}</div>
+          </div>
+          <div class="card">
+            <h3>النتائج (${filtered.length} جذر)</h3>
+            ${filtered.slice(0, 80).map((e) => `<div class="list-item" data-root="${esc(e.rootSpaced.replace(/\s+/g,''))}"><div><strong>${esc(e.rootSpaced)}</strong><div class="muted">${esc(e.coreMeaning.slice(0, 95))}…</div></div><span>←</span></div>`).join('')}
+          </div>`;
+        const ei = document.getElementById('expInp');
+        ei.oninput = () => { state.expQuery = ei.value; render(); document.getElementById('expInp').focus(); };
+        el.querySelectorAll('[data-let]').forEach((c) => c.onclick = () => { state.expLetter = state.expLetter === c.dataset.let ? null : c.dataset.let; render(); });
+        el.querySelectorAll('[data-root]').forEach((r) => r.onclick = () => doSearch(r.dataset.root));
+      } else if (state.tab === 'saved') {
+        el.innerHTML = `
+          <div class="card">
+            <h3>الجذور المحفوظة (${state.bookmarks.length})</h3>
+            ${state.bookmarks.length ? state.bookmarks.map((b) => `<div class="list-item"><div data-root="${esc(b.rootProper)}" style="flex:1"><strong>${esc(b.spacedRoot)}</strong> <span class="muted">(${esc(b.sampleWord)})</span><div class="muted">${esc(b.summary)}</div></div><button class="btn btn-ghost" data-del="${esc(b.rootNorm)}" style="padding:6px 10px">حذف</button></div>`).join('') : '<p class="muted">لا توجد جذور محفوظة بعد.</p>'}
+          </div>
+          <div class="card">
+            <div style="display:flex;justify-content:space-between;align-items:center"><h3>سجل البحث</h3>${state.history.length ? '<button id="clrHist" class="btn btn-ghost" style="padding:5px 10px;font-size:12px">مسح</button>' : ''}</div>
+            <div class="chips">${state.history.length ? state.history.map((h) => `<span class="chip" data-root="${esc(h)}">${esc(h)}</span>`).join('') : '<span class="muted">السجل فارغ.</span>'}</div>
+          </div>`;
+        el.querySelectorAll('[data-root]').forEach((r) => r.onclick = () => doSearch(r.dataset.root));
+        el.querySelectorAll('[data-del]').forEach((b) => b.onclick = () => { state.bookmarks = state.bookmarks.filter((x) => x.rootNorm !== b.dataset.del); saveBm(); render(); });
+        const ch = document.getElementById('clrHist');
+        if (ch) ch.onclick = () => { state.history = []; saveHist(); render(); };
+      } else {
+        el.innerHTML = state.engine.PATTERNS.map((p) => `
+          <div class="card">
+            <h3>${esc(p.name)}</h3>
+            <p class="muted" style="margin:0 0 8px">${esc(p.desc)}</p>
+            <div class="chips">${p.examples.map((ex) => `<span class="chip" data-ex="${esc(ex)}">${esc(ex)}</span>`).join('')}</div>
+          </div>`).join('');
+        el.querySelectorAll('[data-ex]').forEach((c) => c.onclick = () => doSearch(c.dataset.ex));
+      }
+    }
+
+    document.querySelectorAll('nav.tabs button').forEach((b) => b.onclick = () => { state.tab = b.dataset.tab; updateTabs(); render(); });
+
+    const [lex, mua] = await Promise.all([
+      fetch('./lexicon.json').then((r) => r.json()),
+      fetch('./muassal.json').then((r) => r.json())
+    ]);
+    state.engine = window.MojamEngine.create(lex, mua);
+    document.getElementById('dbStatus').textContent = `${state.engine.sortedMuassal.length.toLocaleString('ar-EG')} جذر مؤصّل • يعمل دون إنترنت`;
+    render();
+  })();
+  </script>
+</body>
+</html>

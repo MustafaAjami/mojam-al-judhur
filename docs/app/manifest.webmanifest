@@ -1,0 +1,15 @@
+{
+  "name": "معجم الجذور العربية",
+  "short_name": "معجم الجذور",
+  "description": "التحليل الصرفي واستخراج جذور الكلمات العربية مع 2,117 جذراً مؤصلاً بلا إنترنت.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "dir": "rtl",
+  "lang": "ar",
+  "background_color": "#0d3b2e",
+  "theme_color": "#0d3b2e",
+  "icons": [
+    { "src": "icon.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
