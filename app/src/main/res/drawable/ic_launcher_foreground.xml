@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Open Book / Lexicon Leaves -->
+    <path
+        android:fillColor="#F3D27A"
+        android:pathData="M54,38 C46,33 36,32 28,34 L28,68 C36,66 46,67 54,72 C62,67 72,66 80,68 L80,34 C72,32 62,33 54,38 Z" />
+    <path
+        android:fillColor="#0D3B2E"
+        android:pathData="M53,41 L55,41 L55,70 L53,70 Z" />
+    <!-- Ornamental Star above book -->
+    <path
+        android:fillColor="#D4AF37"
+        android:pathData="M54,21 L56,26.5 L61.5,28.5 L56,30.5 L54,36 L52,30.5 L46.5,28.5 L52,26.5 Z" />
+    <!-- Root branches below book -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M54,73 L54,82 M54,76 L44,83 M54,76 L64,83"
+        android:strokeWidth="2.8"
+        android:strokeColor="#D4AF37"
+        android:strokeLineCap="round" />
+</vector>

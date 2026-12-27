@@ -1,0 +1,23 @@
+# Gradle & Build outputs
+.gradle/
+.kotlin/
+build/
+app/build/
+captures/
+
+# Local IDE / SDK configuration
+local.properties
+.idea/
+*.iml
+.DS_Store
+Thumbs.db
+
+# Keystores & logs
+*.jks
+*.keystore
+*.log
+
+# Ignore temporary APKs except curated downloadable APK in releases/
+*.apk
+*.aab
+!releases/*.apk
